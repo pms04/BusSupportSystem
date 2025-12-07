@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="15" 
+      prefHeight="350.0" prefWidth="300.0" 
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="application.LoginController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   
+   <Label text="🚌 버스 시뮬레이터 로그인">
+      <font>
+         <Font name="System Bold" size="20.0" />
+      </font>
+   </Label>
+   
+   <Separator />
+   
+   <GridPane hgap="10" vgap="10">
+      <columnConstraints>
+         <ColumnConstraints prefWidth="80.0" />
+         <ColumnConstraints prefWidth="150.0" />
+      </columnConstraints>
+      
+      <Label text="사용자 ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+      <TextField fx:id="idField" promptText="userA 또는 driver7000" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+      
+      <Label text="비밀번호:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+      <PasswordField fx:id="passwordField" text="1234" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      
+      <Label text="유형 선택:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+      <ComboBox fx:id="typeComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+      <Label text="버스 ID:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+      <TextField fx:id="busIdField" promptText="DRIVER일 경우 (예: 7000)" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+   </GridPane>
+
+   <Separator />
+   
+   <HBox alignment="CENTER" spacing="10">
+      <Button onAction="#handleLogin" text="로그인" HBox.hgrow="ALWAYS" style="-fx-base: #007bff; -fx-text-fill: white;" />
+      <Button onAction="#handleSignup" text="회원가입" HBox.hgrow="ALWAYS" style="-fx-base: #28a745; -fx-text-fill: white;" />
+   </HBox>
+   
+   <Label fx:id="statusLabel" text="접속 정보를 입력하세요." style="-fx-font-weight: bold; -fx-text-fill: red;" />
+   
+</VBox>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="10" 
+      prefHeight="600.0" prefWidth="400.0" 
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="application.DriverController">
+   <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+   </padding>
+   
+   <Label fx:id="busTitleLabel" text="버스 [BUS_ID] 운행 정보" 
+          alignment="CENTER" maxWidth="Infinity">
+      <font>
+         <Font name="System Bold" size="18.0" />
+      </font>
+   </Label>
+   
+   <Separator />
+   
+   <Label text="📍 위치 보고" style="-fx-font-weight: bold;" />
+   <HBox alignment="CENTER" spacing="10">
+      <Label text="현재 정류장 ID:" />
+      <TextField fx:id="currentStopField" prefWidth="70.0" text="10" />
+      <Label text="다음 정류장 ID:" />
+      <TextField fx:id="nextStopField" prefWidth="70.0" text="11" />
+   </HBox>
+   <Button onAction="#handleLocationReport" text="위치 서버에 보고" maxWidth="Infinity" />
+   
+   <Separator />
+
+   <Label text="🔔 하차 요청 목록" style="-fx-font-weight: bold; -fx-text-fill: red;" />
+   <ListView fx:id="requestListView" prefHeight="100.0" VBox.vgrow="ALWAYS" />
+
+   <Separator />
+   
+   <Label text="💬 승객과 1:1 채팅" style="-fx-font-weight: bold;" />
+   <HBox alignment="CENTER" spacing="5">
+      <Label text="To (ID):" />
+      <TextField fx:id="chatTargetIdField" prefWidth="80.0" promptText="승객 ID" />
+      <TextField fx:id="chatInputField" prefWidth="150.0" promptText="메시지 입력..." />
+      <Button onAction="#handleChatSend" text="전송" />
+   </HBox>
+   <ListView fx:id="chatListView" prefHeight="100.0" VBox.vgrow="ALWAYS" />
+   
+   <Separator />
+   
+   <Label fx:id="statusLabel" text="접속 완료. 운행을 시작하세요." style="-fx-text-fill: gray;" />
+</VBox>
